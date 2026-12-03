@@ -1,0 +1,282 @@
+---
+import { cvData } from '../data/cv';
+
+const navLinks = [
+  { label: 'Projects', href: '#projects' },
+  { label: 'CV', href: '#cv' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur-md transition-colors dark:border-night-line/80 dark:bg-night/85"
+>
+  <nav
+    aria-label="Primary navigation"
+    class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5 sm:px-8"
+  >
+    <a
+      href="#top"
+      class="group flex items-center gap-2.5 text-ink transition-colors hover:text-teal-brand dark:text-night-ink dark:hover:text-teal-light"
+    >
+      <span
+        aria-hidden="true"
+        class="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-brand/25 bg-teal-brand text-xs font-bold tracking-wider text-white transition-transform group-hover:scale-[1.03] dark:border-teal-light/30 dark:bg-teal-light/15 dark:text-teal-light"
+      >
+        MT
+      </span>
+      <span class="font-display text-sm font-bold tracking-tight sm:text-base">
+        {cvData.name}
+      </span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <div class="hidden items-center gap-7 md:flex">
+      <ul class="flex items-center gap-6">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-sm font-medium text-ink-muted transition-colors hover:text-teal-brand dark:text-night-muted dark:hover:text-teal-light"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href={cvData.cvPdfPath}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-gold-brand/40 bg-gold-brand/8 px-3.5 py-1.5 text-xs font-semibold text-gold-brand transition-colors hover:bg-gold-brand/15 dark:border-gold-light/35 dark:bg-gold-light/10 dark:text-gold-light dark:hover:bg-gold-light/20"
+        >
+          <svg
+            aria-hidden="true"
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 18 15 15" />
+          </svg>
+          PDF CV
+        </a>
+
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-white/80 text-ink-muted transition-colors hover:border-teal-brand/40 hover:text-teal-brand dark:border-night-line dark:bg-night-surface dark:text-night-muted dark:hover:border-teal-light/40 dark:hover:text-teal-light"
+          title="Switch light / dark theme"
+        >
+          <!-- Sun icon (visible in dark mode) -->
+          <svg
+            aria-hidden="true"
+            class="hidden h-4 w-4 dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <!-- Moon icon (visible in light mode) -->
+          <svg
+            aria-hidden="true"
+            class="block h-4 w-4 dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile controls -->
+    <div class="flex items-center gap-2 md:hidden">
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle color theme"
+        aria-pressed="false"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-white/80 text-ink-muted transition-colors hover:text-teal-brand dark:border-night-line dark:bg-night-surface dark:text-night-muted dark:hover:text-teal-light"
+      >
+        <svg
+          aria-hidden="true"
+          class="hidden h-4 w-4 dark:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="block h-4 w-4 dark:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-white/80 text-ink-muted transition-colors hover:text-teal-brand dark:border-night-line dark:bg-night-surface dark:text-night-muted dark:hover:text-teal-light"
+      >
+        <svg
+          id="mobile-menu-icon-open"
+          aria-hidden="true"
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg
+          id="mobile-menu-icon-close"
+          aria-hidden="true"
+          class="hidden h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-line/80 bg-paper px-5 py-4 md:hidden dark:border-night-line/80 dark:bg-night"
+  >
+    <ul class="flex flex-col gap-3">
+      {
+        navLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              class="block rounded-md py-1.5 text-sm font-medium text-ink transition-colors hover:text-teal-brand dark:text-night-ink dark:hover:text-teal-light"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-1">
+        <a
+          href={cvData.cvPdfPath}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-gold-brand/40 bg-gold-brand/10 px-3.5 py-2 text-xs font-semibold text-gold-brand dark:border-gold-light/35 dark:bg-gold-light/10 dark:text-gold-light"
+        >
+          Open PDF CV
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const storageKey = 'portfolio-theme';
+  const toggleButtons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+  const syncToggleState = () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    toggleButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+  };
+
+  syncToggleState();
+
+  toggleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextIsDark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', nextIsDark);
+      document.documentElement.style.colorScheme = nextIsDark ? 'dark' : 'light';
+      localStorage.setItem(storageKey, nextIsDark ? 'dark' : 'light');
+      syncToggleState();
+    });
+  });
+
+  const menuBtn = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('mobile-menu-icon-open');
+  const iconClose = document.getElementById('mobile-menu-icon-close');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!menuBtn || !mobileMenu || !iconOpen || !iconClose) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    mobileMenu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  };
+
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

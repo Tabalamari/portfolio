@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CvSection from '../components/CvSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+import { projects } from '../data/projects';
+---
+
+<BaseLayout>
+  <Navbar />
+
+  <main id="main-content">
+    <Hero />
+
+    <!-- Featured Projects Section -->
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      class="border-b border-line/80 bg-paper py-16 sm:py-24 dark:border-night-line/80 dark:bg-night"
+    >
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-gold-brand dark:text-gold-light">
+            Selected Work
+          </p>
+          <h2
+            id="projects-heading"
+            class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl dark:text-night-ink"
+          >
+            Featured Projects
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted dark:text-night-muted">
+            Two production-deployed web applications showcasing independent Angular frontend
+            architecture and collaborative Agile full-stack API delivery.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </section>
+
+    <CvSection />
+    <ContactSection />
+  </main>
+
+  <Footer />
+</BaseLayout>

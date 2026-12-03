@@ -1,0 +1,118 @@
+---
+import { cvData } from '../data/cv';
+
+const corePillars = [
+  { label: 'Primary Stack', value: 'Angular · TypeScript · React' },
+  { label: 'Back-End & Data', value: 'Node.js · Express · PostgreSQL · Supabase' },
+  { label: 'Delivery', value: 'Agile Sprints · Automated API Testing' },
+];
+---
+
+<section
+  id="top"
+  class="relative overflow-hidden border-b border-line/80 bg-paper py-16 sm:py-24 dark:border-night-line/80 dark:bg-night"
+>
+  <!-- Subtle architectural background accents -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal-brand/7 blur-3xl dark:bg-teal-light/8"
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-gold-brand/7 blur-3xl dark:bg-gold-light/6"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-5xl px-5 sm:px-8">
+    <div class="max-w-3xl">
+      <div class="mb-6 flex flex-wrap items-center gap-3 text-xs font-medium">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-teal-brand/25 bg-teal-brand/8 px-3.5 py-1.5 text-teal-brand dark:border-teal-light/30 dark:bg-teal-light/10 dark:text-teal-light"
+        >
+          <span
+            aria-hidden="true"
+            class="h-1.5 w-1.5 rounded-full bg-teal-brand dark:bg-teal-light"
+          ></span>
+          {cvData.location}
+        </span>
+        <span
+          class="font-mono text-gold-brand uppercase tracking-wider dark:text-gold-light"
+        >
+          Front-End · Full-Stack Ready
+        </span>
+      </div>
+
+      <h1
+        class="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08] dark:text-night-ink"
+      >
+        {cvData.name}
+      </h1>
+
+      <p
+        class="mt-3 font-display text-lg font-semibold text-teal-brand sm:text-xl dark:text-teal-light"
+      >
+        {cvData.headline}
+      </p>
+
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg dark:text-night-muted">
+        {cvData.heroSummary}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 rounded-xl bg-teal-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-brand-hover hover:shadow-md dark:bg-teal-light dark:text-night dark:hover:bg-teal-light/90"
+        >
+          View Projects
+          <svg
+            aria-hidden="true"
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5v14" />
+            <path d="m19 12-7 7-7-7" />
+          </svg>
+        </a>
+
+        <a
+          href="#cv"
+          class="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink shadow-xs transition-all hover:border-teal-brand/40 hover:text-teal-brand dark:border-night-line dark:bg-night-surface dark:text-night-ink dark:hover:border-teal-light/40 dark:hover:text-teal-light"
+        >
+          Resume &amp; CV
+        </a>
+
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-1.5 px-2.5 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-teal-brand dark:text-night-muted dark:hover:text-teal-light"
+        >
+          Get in touch
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Compact technical positioning strip -->
+    <dl
+      class="mt-14 grid gap-4 border-t border-line/90 pt-8 sm:grid-cols-3 dark:border-night-line"
+    >
+      {
+        corePillars.map((pillar) => (
+          <div>
+            <dt class="font-mono text-[11px] font-medium uppercase tracking-widest text-gold-brand dark:text-gold-light">
+              {pillar.label}
+            </dt>
+            <dd class="mt-1.5 text-sm font-medium text-ink dark:text-night-ink">
+              {pillar.value}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

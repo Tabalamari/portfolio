@@ -1,0 +1,24 @@
+---
+import { cvData } from '../data/cv';
+
+const year = new Date().getFullYear();
+---
+
+<footer
+  class="border-t border-line/80 bg-paper-subtle/40 py-8 dark:border-night-line/80 dark:bg-night-surface/30"
+>
+  <div
+    class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-5 text-xs text-ink-muted sm:flex-row sm:px-8 dark:text-night-muted"
+  >
+    <p>
+      &copy; {year} {cvData.name}. Built with Astro, TypeScript &amp; Tailwind CSS.
+    </p>
+    <a
+      href="#top"
+      class="inline-flex items-center gap-1 font-medium transition-colors hover:text-teal-brand dark:hover:text-teal-light"
+    >
+      Back to top
+      <span aria-hidden="true">&uarr;</span>
+    </a>
+  </div>
+</footer>

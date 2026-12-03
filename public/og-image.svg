@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#121C20" />
+  <circle cx="1040" cy="110" r="240" fill="#8CCAD0" fill-opacity="0.14" />
+  <circle cx="160" cy="560" r="200" fill="#E4CB9D" fill-opacity="0.12" />
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#19262C" stroke="#2B3F48" stroke-width="2" />
+
+  <rect x="112" y="116" width="64" height="64" rx="16" fill="#203037" stroke="#8CCAD0" stroke-opacity="0.45" stroke-width="2" />
+  <text
+    x="144"
+    y="157"
+    text-anchor="middle"
+    font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif"
+    font-size="24"
+    font-weight="800"
+    fill="#8CCAD0"
+  >
+    MT
+  </text>
+
+  <text
+    x="196"
+    y="156"
+    font-family="JetBrains Mono, monospace"
+    font-size="18"
+    fill="#E4CB9D"
+    letter-spacing="3"
+  >
+    BRIGHTON &amp; HOVE, UK
+  </text>
+
+  <text
+    x="112"
+    y="272"
+    font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif"
+    font-size="68"
+    font-weight="800"
+    fill="#E6ECEB"
+  >
+    Marianna Tabala
+  </text>
+
+  <text
+    x="112"
+    y="334"
+    font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif"
+    font-size="30"
+    font-weight="600"
+    fill="#8CCAD0"
+  >
+    Front-End Developer · Angular, TypeScript, React
+  </text>
+
+  <line x1="112" y1="386" x2="1088" y2="386" stroke="#2B3F48" stroke-width="2" />
+
+  <text
+    x="112"
+    y="444"
+    font-family="Inter, system-ui, sans-serif"
+    font-size="22"
+    fill="#B2C2C6"
+  >
+    Production Front-End Architecture · RESTful APIs · Node.js · PostgreSQL · Supabase
+  </text>
+
+  <text
+    x="112"
+    y="504"
+    font-family="JetBrains Mono, monospace"
+    font-size="18"
+    fill="#E4CB9D"
+  >
+    Featured Projects: BeHere · Bootcamp Connect
+  </text>
+</svg>
