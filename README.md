@@ -2,6 +2,8 @@
 
 Personal portfolio website for **Marianna Tabala**, a Front-End Web Developer based in Brighton & Hove, UK, specialising in **Angular, TypeScript, and React**, with hands-on back-end and API experience in **Node.js, Express.js, PostgreSQL, and Supabase**.
 
+**Live Site:** https://portfolio.tabalamari.workers.dev/
+
 ## Tech Stack
 
 - **Framework:** [Astro](https://astro.build/) (static output, zero-JS by default)
@@ -73,11 +75,11 @@ public/Marianna Tabala - Front-End Developer CV.pdf
 
 The navigation bar and CV section buttons automatically link to this file for both in-browser viewing and direct download.
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers / Pages)
 
-This project outputs a static site to `dist/` and is preconfigured for **Cloudflare Pages** (`.node-version` set to Node 22, `public/_headers` for security & asset caching, and automatic `CF_PAGES_URL` detection in `astro.config.mjs`):
+This project outputs a static site to `dist/` and is deployed on **Cloudflare Workers (Static Assets)** with automatic GitHub deployments from `main` (`.node-version` set to Node 22 and `public/_headers` configured for security & asset caching):
 
-- **Framework preset:** `Astro`
+- **Live URL:** https://portfolio.tabalamari.workers.dev/
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
-- **Optional environment variable:** `SITE_URL` (set to your production `https://<project>.pages.dev` or custom domain for canonical & Open Graph URLs)
+- **Optional environment variable:** `SITE_URL` (override if connecting a custom domain)
