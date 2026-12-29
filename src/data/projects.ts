@@ -49,8 +49,8 @@ export const projects: Project[] = [
   {
     id: 'bootcamp-connect',
     title: 'Bootcamp Connect',
-    badge: 'Group Project · Team of 3',
-    organization: 'TechNative Digital Skills Bootcamp',
+    badge: 'Group Project',
+    organization: 'Team of 3 · TechNative',
     tagline: 'Community discovery & real-time messaging platform for bootcamp learners',
     summary:
       'A full-stack collaborative web application built across 2-week Agile sprints at TechNative Digital, helping bootcamp learners discover peers, filter profiles, and connect through real-time messaging backed by a tested RESTful API.',
