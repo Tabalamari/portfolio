@@ -3,24 +3,40 @@ import { cvData } from '../data/cv';
 
 interface Props {
   class?: string;
+  variant?: 'default' | 'compact';
 }
 
-const { class: className = '' } = Astro.props;
+const { class: className = '', variant = 'default' } = Astro.props;
+const isCompact = variant === 'compact';
 ---
 
-<div class:list={['grid gap-4 sm:grid-cols-3', className]}>
+<div
+  class:list={[
+    'grid sm:grid-cols-3',
+    isCompact ? 'gap-2.5 sm:gap-3' : 'gap-4',
+    className,
+  ]}
+>
   {
     cvData.socials.map((social) => (
       <a
         href={social.href}
         target="_blank"
         rel="noopener noreferrer"
-        class="group flex items-center justify-between rounded-2xl border border-line bg-white p-5 transition-all hover:border-teal-brand/40 hover:shadow-xs dark:border-night-line dark:bg-night-surface dark:hover:border-teal-light/40"
+        class:list={[
+          'group flex items-center justify-between border border-line transition-all hover:border-teal-brand/40 dark:border-night-line dark:hover:border-teal-light/40',
+          isCompact
+            ? 'rounded-xl bg-white/85 px-3.5 py-2.5 backdrop-blur-xs hover:-translate-y-0.5 hover:shadow-xs sm:px-4 sm:py-3 dark:bg-night-surface/85'
+            : 'rounded-2xl bg-white p-5 hover:shadow-xs dark:bg-night-surface',
+        ]}
       >
-        <div class="flex items-center gap-3.5">
+        <div class:list={['flex min-w-0 items-center', isCompact ? 'gap-3' : 'gap-3.5']}>
           <span
             aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-paper-subtle text-teal-brand transition-colors group-hover:bg-teal-brand group-hover:text-white dark:bg-night-elevated dark:text-teal-light dark:group-hover:bg-teal-light dark:group-hover:text-night"
+            class:list={[
+              'flex shrink-0 items-center justify-center bg-paper-subtle text-teal-brand transition-colors group-hover:bg-teal-brand group-hover:text-white dark:bg-night-elevated dark:text-teal-light dark:group-hover:bg-teal-light dark:group-hover:text-night',
+              isCompact ? 'h-8 w-8 rounded-lg' : 'h-10 w-10 rounded-xl',
+            ]}
           >
             {social.icon === 'linkedin' && (
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -39,11 +55,21 @@ const { class: className = '' } = Astro.props;
             )}
           </span>
 
-          <div>
-            <p class="text-sm font-semibold text-ink dark:text-night-ink">
+          <div class="min-w-0">
+            <p
+              class:list={[
+                'truncate font-semibold text-ink dark:text-night-ink',
+                isCompact ? 'text-xs sm:text-sm' : 'text-sm',
+              ]}
+            >
               {social.label}
             </p>
-            <p class="font-mono text-xs text-ink-muted dark:text-night-muted">
+            <p
+              class:list={[
+                'truncate font-mono text-ink-muted dark:text-night-muted',
+                isCompact ? 'text-[11px]' : 'text-xs',
+              ]}
+            >
               {social.handle}
             </p>
           </div>
@@ -51,7 +77,10 @@ const { class: className = '' } = Astro.props;
 
         <svg
           aria-hidden="true"
-          class="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal-brand dark:text-night-muted dark:group-hover:text-teal-light"
+          class:list={[
+            'shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal-brand dark:text-night-muted dark:group-hover:text-teal-light',
+            isCompact ? 'h-3.5 w-3.5' : 'h-4 w-4',
+          ]}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
