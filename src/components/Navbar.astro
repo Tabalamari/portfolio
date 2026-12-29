@@ -38,7 +38,8 @@ const navLinks = [
             <li>
               <a
                 href={item.href}
-                class="text-sm font-medium text-ink-muted transition-colors hover:text-teal-brand dark:text-night-muted dark:hover:text-teal-light"
+                data-nav-section={item.href.slice(1)}
+                class="nav-link relative py-1 text-sm font-medium text-ink-muted transition-colors hover:text-teal-brand dark:text-night-muted dark:hover:text-teal-light"
               >
                 {item.label}
               </a>
@@ -279,4 +280,40 @@ const navLinks = [
   document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
     link.addEventListener('click', () => setMenuOpen(false));
   });
+
+  // Highlight active desktop nav link based on visible section
+  const desktopNavLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]');
+  const trackedSections = ['top', 'projects', 'cv', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  const setActiveSection = (activeId: string | null) => {
+    desktopNavLinks.forEach((link) => {
+      const isActive = link.dataset.navSection === activeId;
+      link.toggleAttribute('data-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  if (trackedSections.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          const topId = visible[0].target.id;
+          setActiveSection(topId === 'top' ? null : topId);
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] },
+    );
+
+    trackedSections.forEach((section) => observer.observe(section));
+  }
 </script>

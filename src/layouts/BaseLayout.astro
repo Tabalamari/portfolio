@@ -75,5 +75,35 @@ const ogImageUrl = Astro.site ? new URL('/og-image.svg', Astro.site).toString() 
     </a>
 
     <slot />
+
+    <script>
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+      if (!prefersReducedMotion && revealEls.length > 0 && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-ready');
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            el.setAttribute('data-reveal', 'visible');
+          } else {
+            revealObserver.observe(el);
+          }
+        });
+      }
+    </script>
   </body>
 </html>
