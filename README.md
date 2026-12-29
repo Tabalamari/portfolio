@@ -77,9 +77,10 @@ The navigation bar and CV section buttons automatically link to this file for bo
 
 ## Deployment (Cloudflare Workers / Pages)
 
-This project outputs a static site to `dist/` and is deployed on **Cloudflare Workers (Static Assets)** with automatic GitHub deployments from `main` (`.node-version` set to Node 22 and `public/_headers` configured for security & asset caching):
+This project outputs a static site to `dist/` and is deployed on **Cloudflare Workers (Static Assets)** via `wrangler.jsonc` with automatic GitHub deployments from `main` (`.node-version` set to Node 22 and `public/_headers` configured for security & asset caching):
 
 - **Live URL:** https://portfolio.tabalamari.workers.dev/
 - **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
 - **Build output directory:** `dist`
 - **Optional environment variable:** `SITE_URL` (override if connecting a custom domain)
