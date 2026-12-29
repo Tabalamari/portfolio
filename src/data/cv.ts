@@ -239,7 +239,7 @@ export const cvData = {
     location: 'Kyiv, Ukraine',
   },
   languages: [
-    { name: 'English', level: 'Professional Working Proficiency' },
+    { name: 'English', level: 'Upper-Intermediate' },
     { name: 'Ukrainian', level: 'Native' },
     { name: 'Russian', level: 'Native' },
     { name: 'German', level: 'Upper-Intermediate' },
