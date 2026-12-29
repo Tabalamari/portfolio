@@ -7,26 +7,26 @@
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Editorial Charcoal, Tailored Slate & Butter Yellow palette */
-  --color-teal-brand: #1a191f;
-  --color-teal-brand-hover: #2f2e38;
-  --color-teal-light: #f5e4b1;
-  --color-gold-brand: #8c732e;
-  --color-gold-light: #b9b6c7;
+  /* Traditional Japanese Indigo, Washi Cream, Vermilion & Ochre Gold palette */
+  --color-teal-brand: #192a3c;
+  --color-teal-brand-hover: #101d2b;
+  --color-teal-light: #e8b095;
+  --color-gold-brand: #b84226;
+  --color-gold-light: #e0a346;
 
-  --color-paper: #f4f3f6;
-  --color-paper-subtle: #e9e7ed;
-  --color-ink: #1a191f;
-  --color-ink-muted: #5c5a66;
-  --color-line: #d4ced2;
+  --color-paper: #faf3ea;
+  --color-paper-subtle: #f2e5d4;
+  --color-ink: #192a3c;
+  --color-ink-muted: #4e5e6c;
+  --color-line: #dfcbb5;
 
-  /* Matte Charcoal & Tailored Slate dark theme with Butter Yellow accents */
-  --color-night: #151419;
-  --color-night-surface: #1e1d24;
-  --color-night-elevated: #2a2933;
-  --color-night-line: #3b3946;
-  --color-night-ink: #f4f3f6;
-  --color-night-muted: #a9a7b5;
+  /* Deep Aiiro Indigo dark theme with Washi Cream, Sakura Peach & Ochre Gold */
+  --color-night: #101b27;
+  --color-night-surface: #182636;
+  --color-night-elevated: #223549;
+  --color-night-line: #2f455c;
+  --color-night-ink: #f4e7d6;
+  --color-night-muted: #b6c0c9;
 }
 
 @layer base {
