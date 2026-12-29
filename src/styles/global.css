@@ -85,6 +85,31 @@
   background-image: radial-gradient(color-mix(in srgb, var(--color-teal-light) 16%, transparent) 1px, transparent 1px);
 }
 
+/* Subtle interactive scattered hand-painted flowers */
+.flower-item {
+  position: absolute;
+  width: auto;
+  opacity: 0.3;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scaleX(var(--flip, 1)) scale(1);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease;
+  will-change: transform, opacity;
+}
+
+.dark .flower-item {
+  opacity: 0.16;
+}
+
+.flower-item[data-hovered] {
+  opacity: 0.52;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scaleX(var(--flip, 1)) scale(1.18);
+}
+
+.dark .flower-item[data-hovered] {
+  opacity: 0.34;
+}
+
 /* Active navbar link indicator */
 .nav-link::after {
   content: '';

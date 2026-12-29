@@ -1,0 +1,137 @@
+---
+// Organic scattered hand-painted flower positions across the viewport (x%, y%, heightPx, rotateDeg, flipX)
+const flowers: Array<[number, number, number, number, boolean]> = [
+  // Row 1 (top band)
+  [4, 6, 48, -16, false],
+  [16, 12, 42, 18, true],
+  [30, 5, 50, -10, false],
+  [45, 11, 40, 22, true],
+  [60, 6, 46, -14, false],
+  [74, 13, 52, 16, true],
+  [88, 7, 44, -18, false],
+  [96, 15, 48, 12, true],
+  // Row 2
+  [8, 25, 44, 15, true],
+  [22, 30, 50, -20, false],
+  [37, 24, 42, 12, false],
+  [52, 29, 48, -15, true],
+  [67, 23, 44, 20, false],
+  [82, 28, 52, -12, true],
+  [94, 33, 42, 18, false],
+  // Row 3 (middle band)
+  [3, 44, 52, -12, false],
+  [15, 49, 44, 22, true],
+  [29, 43, 46, -16, false],
+  [44, 48, 40, 14, true],
+  [58, 44, 50, -20, false],
+  [73, 50, 44, 16, true],
+  [87, 45, 48, -14, false],
+  [96, 53, 42, 20, true],
+  // Row 4
+  [7, 65, 46, 18, true],
+  [20, 70, 52, -14, false],
+  [35, 64, 42, 16, false],
+  [50, 69, 48, -18, true],
+  [65, 63, 44, 22, false],
+  [80, 68, 50, -10, true],
+  [93, 72, 44, 14, false],
+  // Row 5 (bottom band)
+  [4, 86, 50, -18, false],
+  [17, 92, 44, 14, true],
+  [31, 85, 48, -12, false],
+  [46, 91, 42, 20, true],
+  [61, 86, 52, -16, false],
+  [76, 92, 44, 18, true],
+  [89, 87, 48, -14, false],
+  [96, 94, 40, 12, false],
+];
+---
+
+<div
+  id="flower-field"
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+>
+  {
+    flowers.map(([x, y, size, rot, flip]) => (
+      <img
+        src="/flower-motif.png"
+        alt=""
+        decoding="async"
+        data-flower
+        class="flower-item"
+        style={`left:${x}%;top:${y}%;height:${size}px;--rot:${rot}deg;--flip:${flip ? -1 : 1};`}
+      />
+    ))
+  }
+</div>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  if (!prefersReducedMotion && hasFinePointer) {
+    const flowerNodes = Array.from(document.querySelectorAll<HTMLImageElement>('[data-flower]'));
+    const HOVER_RADIUS = 64;
+
+    interface FlowerPos {
+      el: HTMLImageElement;
+      cx: number;
+      cy: number;
+      active: boolean;
+    }
+
+    let items: FlowerPos[] = [];
+
+    const measure = () => {
+      items = flowerNodes.map((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          el,
+          cx: rect.left + rect.width / 2,
+          cy: rect.top + rect.height / 2,
+          active: el.hasAttribute('data-hovered'),
+        };
+      });
+    };
+
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let rafId = 0;
+
+    const updateHover = () => {
+      rafId = 0;
+      for (const item of items) {
+        const dist = Math.hypot(pointerX - item.cx, pointerY - item.cy);
+        const shouldHover = dist <= HOVER_RADIUS;
+        if (shouldHover !== item.active) {
+          item.active = shouldHover;
+          item.el.toggleAttribute('data-hovered', shouldHover);
+        }
+      }
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateHover);
+        }
+      },
+      { passive: true },
+    );
+
+    document.addEventListener('pointerleave', () => {
+      pointerX = -9999;
+      pointerY = -9999;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateHover);
+      }
+    });
+  }
+</script>

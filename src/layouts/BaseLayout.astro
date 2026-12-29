@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { cvData } from '../data/cv';
+import FlowerField from '../components/FlowerField.astro';
 
 interface Props {
   title?: string;
@@ -115,7 +116,10 @@ const structuredData = {
       })();
     </script>
   </head>
-  <body class="min-h-screen selection:bg-teal-brand/20 selection:text-teal-brand dark:selection:bg-teal-light/25 dark:selection:text-teal-light">
+  <body class="relative min-h-screen selection:bg-teal-brand/20 selection:text-teal-brand dark:selection:bg-teal-light/25 dark:selection:text-teal-light">
+    <!-- Subtle interactive scattered flower background -->
+    <FlowerField />
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-teal-brand focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg dark:focus:bg-teal-light dark:focus:text-night"
@@ -123,7 +127,9 @@ const structuredData = {
       Skip to main content
     </a>
 
-    <slot />
+    <div class="relative z-10">
+      <slot />
+    </div>
 
     <script>
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
