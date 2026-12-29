@@ -73,3 +73,14 @@
     outline-color: var(--color-teal-light);
   }
 }
+
+.hero-grid-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-teal-brand) 16%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%);
+}
+
+.dark .hero-grid-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-teal-light) 16%, transparent) 1px, transparent 1px);
+}

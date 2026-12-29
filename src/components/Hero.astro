@@ -7,103 +7,236 @@ const corePillars = [
   { label: 'Back-End & Data', value: 'Node.js · Express · PostgreSQL · Supabase' },
   { label: 'Delivery', value: 'Agile Sprints · Automated API Testing' },
 ];
+
+const snapshotMetrics = [
+  { value: '40+', label: 'Production UI pages shipped' },
+  { value: '3', label: 'Commercial Agile teams' },
+  { value: '2', label: 'Live full-stack apps' },
+  { value: '4', label: 'Spoken languages' },
+];
+
+const featuredSkills = [
+  'Angular',
+  'TypeScript',
+  'React',
+  'RxJS',
+  'Node.js',
+  'PostgreSQL',
+  'Tailwind CSS',
+];
 ---
 
 <section
   id="top"
-  class="relative overflow-hidden border-b border-line/80 bg-paper pt-8 pb-16 sm:pt-10 sm:pb-24 dark:border-night-line/80 dark:bg-night"
+  class="relative overflow-hidden border-b border-line/80 bg-paper pt-6 pb-16 sm:pt-8 sm:pb-24 dark:border-night-line/80 dark:bg-night"
 >
-  <!-- Subtle architectural background accents -->
+  <!-- Subtle architectural dot grid & ambient color accents -->
+  <div aria-hidden="true" class="hero-grid-bg pointer-events-none absolute inset-0 opacity-75"></div>
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal-brand/7 blur-3xl dark:bg-teal-light/8"
+    class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal-brand/8 blur-3xl dark:bg-teal-light/10"
   >
   </div>
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-gold-brand/7 blur-3xl dark:bg-gold-light/6"
+    class="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-gold-brand/8 blur-3xl dark:bg-gold-light/7"
   >
   </div>
 
   <div class="relative mx-auto max-w-5xl px-5 sm:px-8">
-    <!-- Social links grid -->
-    <SocialLinksGrid class="mb-10 sm:mb-12" />
+    <!-- Compact top social links strip -->
+    <SocialLinksGrid variant="compact" class="mb-8 sm:mb-10" />
 
-    <div class="max-w-3xl">
-      <div class="mb-6 flex flex-wrap items-center gap-3 text-xs font-medium">
-        <span
-          class="inline-flex items-center gap-2 rounded-full border border-teal-brand/25 bg-teal-brand/8 px-3.5 py-1.5 text-teal-brand dark:border-teal-light/30 dark:bg-teal-light/10 dark:text-teal-light"
-        >
+    <!-- Two-column Hero layout -->
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <!-- Left column: identity, positioning, CTAs -->
+      <div class="lg:col-span-7">
+        <div class="mb-5 flex flex-wrap items-center gap-2.5 text-xs font-medium">
           <span
-            aria-hidden="true"
-            class="h-1.5 w-1.5 rounded-full bg-teal-brand dark:bg-teal-light"
-          ></span>
-          {cvData.location}
-        </span>
-        <span
-          class="font-mono text-gold-brand uppercase tracking-wider dark:text-gold-light"
-        >
-          Front-End · Full-Stack Ready
-        </span>
-      </div>
-
-      <h1
-        class="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08] dark:text-night-ink"
-      >
-        {cvData.name}
-      </h1>
-
-      <p
-        class="mt-3 font-display text-lg font-semibold text-teal-brand sm:text-xl dark:text-teal-light"
-      >
-        {cvData.headline}
-      </p>
-
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg dark:text-night-muted">
-        {cvData.heroSummary}
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3.5">
-        <a
-          href="#projects"
-          class="inline-flex items-center gap-2 rounded-xl bg-teal-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-brand-hover hover:shadow-md dark:bg-teal-light dark:text-night dark:hover:bg-teal-light/90"
-        >
-          View Projects
-          <svg
-            aria-hidden="true"
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            class="inline-flex items-center gap-2 rounded-full border border-teal-brand/30 bg-teal-brand/10 px-3.5 py-1.5 text-teal-brand dark:border-teal-light/35 dark:bg-teal-light/12 dark:text-teal-light"
           >
-            <path d="M12 5v14" />
-            <path d="m19 12-7 7-7-7" />
-          </svg>
-        </a>
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span
+                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-brand/70 opacity-75 dark:bg-teal-light"
+              ></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-teal-brand dark:bg-teal-light"
+              ></span>
+            </span>
+            Open to Front-End &amp; Full-Stack Roles
+          </span>
 
-        <a
-          href="#cv"
-          class="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink shadow-xs transition-all hover:border-teal-brand/40 hover:text-teal-brand dark:border-night-line dark:bg-night-surface dark:text-night-ink dark:hover:border-teal-light/40 dark:hover:text-teal-light"
-        >
-          Resume &amp; CV
-        </a>
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 px-3 py-1.5 text-ink-muted dark:border-night-line dark:bg-night-surface/80 dark:text-night-muted"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-3.5 w-3.5 text-gold-brand dark:text-gold-light"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            {cvData.location}
+          </span>
+        </div>
 
-        <a
-          href="#contact"
-          class="inline-flex items-center gap-1.5 px-2.5 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-teal-brand dark:text-night-muted dark:hover:text-teal-light"
+        <h1
+          class="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06] dark:text-night-ink"
         >
-          Get in touch
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+          {cvData.name}
+        </h1>
+
+        <p
+          class="mt-3 font-display text-lg font-semibold text-teal-brand sm:text-xl dark:text-teal-light"
+        >
+          {cvData.headline}
+        </p>
+
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-[17px] dark:text-night-muted">
+          {cvData.heroSummary}
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 rounded-xl bg-teal-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-teal-brand-hover hover:shadow-md dark:bg-teal-light dark:text-night dark:hover:bg-teal-light/90"
+          >
+            View Projects
+            <svg
+              aria-hidden="true"
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+          </a>
+
+          <a
+            href="#cv"
+            class="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink shadow-xs transition-all hover:-translate-y-0.5 hover:border-teal-brand/40 hover:text-teal-brand dark:border-night-line dark:bg-night-surface dark:text-night-ink dark:hover:border-teal-light/40 dark:hover:text-teal-light"
+          >
+            Resume &amp; CV
+          </a>
+
+          <button
+            type="button"
+            id="hero-copy-email-btn"
+            data-email={cvData.email}
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-paper-subtle hover:text-teal-brand dark:text-night-muted dark:hover:bg-night-surface dark:hover:text-teal-light"
+            title={`Copy ${cvData.email}`}
+          >
+            <svg
+              id="hero-copy-icon-default"
+              aria-hidden="true"
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <svg
+              id="hero-copy-icon-done"
+              aria-hidden="true"
+              class="hidden h-4 w-4 text-teal-brand dark:text-teal-light"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span id="hero-copy-email-label">Copy email</span>
+          </button>
+          <span id="hero-copy-email-status" class="sr-only" role="status" aria-live="polite"></span>
+        </div>
       </div>
+
+      <!-- Right column: Engineering Snapshot card -->
+      <aside
+        aria-label="Engineering highlights snapshot"
+        class="lg:col-span-5"
+      >
+        <div
+          class="rounded-2xl border border-line/90 bg-white/90 p-5 shadow-sm backdrop-blur-xs sm:p-6 dark:border-night-line dark:bg-night-surface/90"
+        >
+          <div class="flex items-center justify-between gap-2 border-b border-line/80 pb-3.5 dark:border-night-line">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-gold-brand dark:text-gold-light">
+              At a Glance
+            </span>
+            <span class="font-mono text-[11px] text-ink-muted dark:text-night-muted">
+              Hybrid · Remote UK
+            </span>
+          </div>
+
+          <dl class="mt-4 grid grid-cols-2 gap-3">
+            {
+              snapshotMetrics.map((metric) => (
+                <div class="rounded-xl border border-line/70 bg-paper/80 p-3.5 dark:border-night-line/80 dark:bg-night/70">
+                  <dt class="font-display text-2xl font-extrabold tracking-tight text-teal-brand dark:text-teal-light">
+                    {metric.value}
+                  </dt>
+                  <dd class="mt-1 text-xs leading-snug text-ink-muted dark:text-night-muted">
+                    {metric.label}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div class="mt-4 border-t border-line/80 pt-4 dark:border-night-line">
+            <p class="font-mono text-[10px] font-medium uppercase tracking-widest text-ink-muted dark:text-night-muted">
+              Core Toolkit
+            </p>
+            <ul class="mt-2.5 flex flex-wrap gap-1.5" aria-label="Core technologies">
+              {
+                featuredSkills.map((skill) => (
+                  <li class="rounded-md border border-line/80 bg-paper-subtle/80 px-2.5 py-1 font-mono text-[11px] font-medium text-ink dark:border-night-line dark:bg-night-elevated dark:text-night-ink">
+                    {skill}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between border-t border-line/80 pt-3.5 text-xs dark:border-night-line">
+            <span class="text-ink-muted dark:text-night-muted">
+              2-week Agile sprints
+            </span>
+            <a
+              href={cvData.cvPdfPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-semibold text-teal-brand transition-colors hover:text-teal-brand-hover dark:text-teal-light dark:hover:text-teal-light/80"
+            >
+              Open PDF CV
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
 
     <!-- Compact technical positioning strip -->
     <dl
-      class="mt-14 grid gap-4 border-t border-line/90 pt-8 sm:grid-cols-3 dark:border-night-line"
+      class="mt-12 grid gap-4 border-t border-line/90 pt-8 sm:mt-14 sm:grid-cols-3 dark:border-night-line"
     >
       {
         corePillars.map((pillar) => (
@@ -120,3 +253,53 @@ const corePillars = [
     </dl>
   </div>
 </section>
+
+<script>
+  const heroCopyBtn = document.getElementById('hero-copy-email-btn') as HTMLButtonElement | null;
+  const heroCopyLabel = document.getElementById('hero-copy-email-label');
+  const heroCopyStatus = document.getElementById('hero-copy-email-status');
+  const heroIconDefault = document.getElementById('hero-copy-icon-default');
+  const heroIconDone = document.getElementById('hero-copy-icon-done');
+
+  let heroResetTimer: number | undefined;
+
+  const showHeroCopiedFeedback = () => {
+    if (!heroCopyLabel || !heroIconDefault || !heroIconDone) return;
+    heroCopyLabel.textContent = 'Copied!';
+    heroIconDefault.classList.add('hidden');
+    heroIconDone.classList.remove('hidden');
+    if (heroCopyStatus) {
+      heroCopyStatus.textContent = 'Email address copied to clipboard.';
+    }
+
+    window.clearTimeout(heroResetTimer);
+    heroResetTimer = window.setTimeout(() => {
+      heroCopyLabel.textContent = 'Copy email';
+      heroIconDefault.classList.remove('hidden');
+      heroIconDone.classList.add('hidden');
+      if (heroCopyStatus) {
+        heroCopyStatus.textContent = '';
+      }
+    }, 2200);
+  };
+
+  heroCopyBtn?.addEventListener('click', async () => {
+    const email = heroCopyBtn.dataset.email;
+    if (!email) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      showHeroCopiedFeedback();
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showHeroCopiedFeedback();
+    }
+  });
+</script>
