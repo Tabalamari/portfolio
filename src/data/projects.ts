@@ -11,6 +11,8 @@ export interface Project {
   liveUrl: string;
   repoUrl: string;
   liveNote?: string;
+  previewImage?: string;
+  previewDomain: string;
 }
 
 export const projects: Project[] = [
@@ -42,6 +44,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://behere-64q.pages.dev/',
     repoUrl: 'https://github.com/Tabalamari/behere',
+    previewDomain: 'behere-64q.pages.dev',
   },
   {
     id: 'bootcamp-connect',
@@ -69,6 +72,7 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://bootcamp-connect-staging.onrender.com',
     repoUrl: 'https://github.com/Tabalamari/Bootcamp-Group-Project',
+    previewDomain: 'bootcamp-connect-staging.onrender.com',
     liveNote:
       'Hosted on Render free tier — the first request may take 30–50 seconds while the server wakes up.',
   },
